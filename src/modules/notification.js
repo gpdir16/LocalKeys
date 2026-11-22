@@ -68,7 +68,9 @@ class NotificationManager {
             if (document.body.contains(messageEl)) {
                 document.body.removeChild(messageEl);
             }
-            this.currentNotification = null;
+            if (this.currentNotification === messageEl) {
+                this.currentNotification = null;
+            }
         }, 300);
     }
 
