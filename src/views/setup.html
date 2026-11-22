@@ -270,7 +270,7 @@
                     const password = passwordInput.value;
                     const confirmPassword = confirmPasswordInput.value;
 
-                    const isPasswordValid = checkPasswordStrength(password) >= 4;
+                    const isPasswordValid = checkPasswordStrength(password) >= 5;
                     const isPasswordMatch = password === confirmPassword && password.length > 0;
 
                     setupBtn.disabled = !(isPasswordValid && isPasswordMatch);
