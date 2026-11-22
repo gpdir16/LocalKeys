@@ -4,9 +4,7 @@
 
 LocalKeys는 로컬에서 시크릿(환경 변수)을 암호화해 저장하고, GUI로 관리하면서 CLI에서 승인 기반으로 안전하게 가져올 수 있는 Electron 데스크톱 앱입니다.
 
-**LocalKeys는 오픈소스이지만, 사용을 위해 유료 라이선스가 필요합니다.**
-$7.99(원화 결재시 9,900원)에 평생 업데이트가 포함된 평생 라이선스를 구매할 수 있습니다.
-자세한 내용은 제품 페이지를 참고하세요.
+LocalKeys는 평생 업데이트가 포함된 무료 오픈소스 앱입니다.
 
 - 제품 페이지: https://localkeys.privatestater.com
 
@@ -43,9 +41,8 @@ localkeys run --project=myapp -- npm start
 설정/기능에 따라 앱에서 아래 인터넷 연결이 발생할 수 있습니다.
 
 - 업데이트 체크: `https://localkeys.privatestater.com/api/version`
-- 라이선스 확인/활성화: `https://privatestater.com/api/id/license/checkkeypw`
 
-설정에서 자동 업데이트 체크를 끌 수 있으며, 초기 설정 이후에는 라이선스 검증이 다시 호출되지 않습니다.
+설정에서 자동 업데이트 체크를 끌 수 있습니다.
 첫 설정을 완료한 뒤에는 방화벽으로 모든 인터넷 연결을 차단해도 됩니다.
 
 ## 빌드

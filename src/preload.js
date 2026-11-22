@@ -100,15 +100,6 @@ const api = {
         },
     },
 
-    // 라이선스 관리
-    license: {
-        check: () => ipcRenderer.invoke("license:check"),
-        activate: (userKey, password) => ipcRenderer.invoke("license:activate", userKey, password),
-        delete: () => ipcRenderer.invoke("license:delete"),
-        reload: () => ipcRenderer.invoke("license:reload"),
-        openBuyPage: () => ipcRenderer.invoke("license:openBuyPage"),
-    },
-
     // 설정 관리
     settings: {
         get: () => ipcRenderer.invoke("settings:get"),

@@ -194,27 +194,6 @@
         "description": "v{{oldVersion}} ➠ v{{newVersion}}<br/>Click the update button to see more details.",
         "update": "Update"
     },
-    "license": {
-        "title": "LocalKeys",
-        "subtitle": "Enter your credentials to activate license",
-        "userIdPlaceholder": "User ID",
-        "passwordPlaceholder": "Password",
-        "activateBtn": "Activate License",
-        "buyBtn": "Purchase License",
-        "activating": "Activating...",
-        "errors": {
-            "emptyFields": "Please enter both User ID and Password",
-            "checkingLicense": "Checking license...",
-            "activationFailed": "License activation failed",
-            "noLicense": "No license found for this account",
-            "invalidCredentials": "Invalid credentials",
-            "invalidSignature": "Invalid license signature",
-            "networkError": "Network error. Please check your connection.",
-            "timeout": "Connection timeout. Please try again.",
-            "genericError": "An error occurred. Please try again."
-        },
-        "success": "License activated successfully!"
-    },
     "cli": {
         "install": {
             "success": "CLI installed successfully.",

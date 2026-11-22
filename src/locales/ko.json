@@ -194,27 +194,6 @@
         "description": "v{{oldVersion}} ➠ v{{newVersion}}<br/>업데이트 버튼을 클릭하여 자세한 내용을 확인하세요.",
         "update": "업데이트"
     },
-    "license": {
-        "title": "LocalKeys",
-        "subtitle": "라이선스를 활성화하려면 계정 정보를 입력하세요",
-        "userIdPlaceholder": "사용자 ID",
-        "passwordPlaceholder": "비밀번호",
-        "activateBtn": "라이선스 활성화",
-        "buyBtn": "라이선스 구매",
-        "activating": "활성화 중...",
-        "errors": {
-            "emptyFields": "사용자 ID와 비밀번호를 모두 입력하세요",
-            "checkingLicense": "라이선스 확인 중...",
-            "activationFailed": "라이선스 활성화 실패",
-            "noLicense": "이 계정에 대한 라이선스를 찾을 수 없습니다",
-            "invalidCredentials": "잘못된 인증 정보",
-            "invalidSignature": "잘못된 라이선스 서명",
-            "networkError": "네트워크 오류. 연결을 확인하세요.",
-            "timeout": "연결 시간 초과. 다시 시도하세요.",
-            "genericError": "오류가 발생했습니다. 다시 시도하세요."
-        },
-        "success": "라이선스가 성공적으로 활성화되었습니다!"
-    },
     "cli": {
         "install": {
             "success": "CLI가 성공적으로 설치되었습니다.",
