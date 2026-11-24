@@ -42,6 +42,7 @@ class I18n {
         const currentLocalePath = path.join(localesDir, `${this.currentLocale}.json`);
         const fallbackLocalePath = path.join(localesDir, `${this.fallbackLocale}.json`);
 
+        this.translations = {};
         try {
             if (fs.existsSync(currentLocalePath)) {
                 this.translations = JSON.parse(fs.readFileSync(currentLocalePath, "utf8"));
