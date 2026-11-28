@@ -16,7 +16,9 @@
     "lock": {
         "title": "LocalKeys",
         "subtitle": "금고를 잠금 해제하려면 마스터 비밀번호를 입력하세요.",
-        "passwordPlaceholder": "비밀번호를 입력하세요"
+        "passwordPlaceholder": "비밀번호를 입력하세요",
+        "invalidPassword": "잘못된 비밀번호입니다",
+        "unlockFailed": "잠금 해제에 실패했습니다. 다시 시도하세요."
     },
     "dashboard": {
         "title": "프로젝트",

@@ -16,7 +16,9 @@
     "lock": {
         "title": "LocalKeys",
         "subtitle": "Enter your master password to unlock",
-        "passwordPlaceholder": "Enter your password"
+        "passwordPlaceholder": "Enter your password",
+        "invalidPassword": "Invalid password",
+        "unlockFailed": "Unlock failed. Please try again."
     },
     "dashboard": {
         "title": "Projects",

@@ -50,6 +50,14 @@
                 const unlockForm = document.getElementById("unlock-form");
                 const messageContainer = document.getElementById("message-container");
 
+                function showMessage(message, type) {
+                    messageContainer.innerHTML = "";
+                    const messageEl = document.createElement("div");
+                    messageEl.className = `message message-${type}`;
+                    messageEl.textContent = String(message ?? "");
+                    messageContainer.appendChild(messageEl);
+                }
+
                 function setUnlockButtonState(state) {
                     if (!unlockIcon) return;
                     unlockIcon.classList.remove("lk-icon-arrow-right", "lk-icon-loader", "lk-icon-spin");
@@ -71,6 +79,7 @@
                     }
 
                     // 버튼 비활성화 및 로딩 표시
+                    messageContainer.innerHTML = "";
                     unlockBtn.disabled = true;
                     setUnlockButtonState("loading");
 
@@ -82,9 +91,11 @@
                             window.localkeys.navigate("dashboard");
                         } else {
                             // 틀린 비밀번호
+                            showMessage(i18n.t("lock.invalidPassword"), "error");
                             setTimeout(() => {
                                 passwordInput.value = "";
                                 passwordInput.focus();
+                                messageContainer.innerHTML = "";
 
                                 unlockBtn.disabled = false;
                                 setUnlockButtonState("ready");
@@ -92,7 +103,9 @@
                         }
                     } catch (error) {
                         // 에러 발생
+                        showMessage(i18n.t("lock.unlockFailed"), "error");
                         setTimeout(() => {
+                            messageContainer.innerHTML = "";
                             unlockBtn.disabled = false;
                             setUnlockButtonState("ready");
                         }, 3000);
