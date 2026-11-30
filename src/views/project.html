@@ -464,31 +464,15 @@
 
                     let text = "";
                     if (expired) {
-                        text = i18n.t("project.expiration.expiredOn", { date: formattedDate }, `Expired on ${formattedDate}`);
+                        text = i18n.t("project.expiration.expiredOn", { date: formattedDate });
                     } else if (expiringSoon) {
                         if (daysLeft >= 3) {
-                            if (daysLeft === 1) {
-                                text = i18n.t(
-                                    "project.expiration.expiresInDays",
-                                    { count: daysLeft, date: formattedDate },
-                                    `${daysLeft} day left (${formattedDate})`,
-                                );
-                            } else {
-                                text = i18n.t(
-                                    "project.expiration.expiresInDaysPlural",
-                                    { count: daysLeft, date: formattedDate },
-                                    `${daysLeft} days left (${formattedDate})`,
-                                );
-                            }
+                            text = i18n.t("project.expiration.expiresInDaysPlural", { count: daysLeft, date: formattedDate });
                         } else {
-                            text = i18n.t(
-                                "project.expiration.expiresInHours",
-                                { count: hoursLeft, date: formattedDate },
-                                `${hoursLeft} hours left (${formattedDate})`,
-                            );
+                            text = i18n.t("project.expiration.expiresInHours", { count: hoursLeft, date: formattedDate });
                         }
                     } else {
-                        text = i18n.t("project.expiration.expiresOn", { date: formattedDate }, `Expires on ${formattedDate}`);
+                        text = i18n.t("project.expiration.expiresOn", { date: formattedDate });
                     }
 
                     const expiresDivClass = "secret-expires" + (expired ? " expired" : "") + (expiringSoon && !expired ? " expiring-soon" : "");
