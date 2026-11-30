@@ -1185,7 +1185,7 @@
                 });
 
                 // 자동 새로고침 설정 (5초마다)
-                const autoRefreshInterval = setInterval(async () => {
+                setInterval(async () => {
                     if (document.visibilityState === "visible") {
                         await loadSecrets();
                     }
@@ -1195,13 +1195,6 @@
                     if (document.visibilityState === "visible" && projectName) {
                         await loadFavorites();
                         await loadSecrets();
-                    }
-                });
-
-                // 페이지가 보이지 않을 때는 자동 새로고침 중지
-                document.addEventListener("visibilitychange", () => {
-                    if (document.visibilityState === "hidden") {
-                        clearInterval(autoRefreshInterval);
                     }
                 });
 

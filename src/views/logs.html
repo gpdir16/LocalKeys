@@ -432,18 +432,11 @@
                 });
 
                 // 자동 새로고침 설정 (15초마다) — 목록 DOM은 증분 갱신되어 스크롤·선택 상태 유지
-                const autoRefreshInterval = setInterval(async () => {
+                setInterval(async () => {
                     if (document.visibilityState === "visible") {
                         await loadLogs({ preserveView: true });
                     }
                 }, 15000);
-
-                // 페이지가 보이지 않을 때는 자동 새로고침 중지
-                document.addEventListener("visibilitychange", () => {
-                    if (document.visibilityState === "hidden") {
-                        clearInterval(autoRefreshInterval);
-                    }
-                });
 
                 // 초기 로드
                 loadLogs();

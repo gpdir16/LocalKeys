@@ -909,7 +909,7 @@
 
                 // 자동 새로고침 설정 (10초마다)
 
-                const autoRefreshInterval = setInterval(async () => {
+                setInterval(async () => {
                     if (document.visibilityState === "visible") {
                         await loadProjects();
                     }
@@ -918,14 +918,6 @@
                 window.addEventListener("localkeys:vault-data-synced", () => {
                     if (document.visibilityState === "visible") {
                         loadProjects();
-                    }
-                });
-
-                // 페이지가 보이지 않을 때는 자동 새로고침 중지
-
-                document.addEventListener("visibilitychange", () => {
-                    if (document.visibilityState === "hidden") {
-                        clearInterval(autoRefreshInterval);
                     }
                 });
 
