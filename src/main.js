@@ -380,6 +380,16 @@ function createTray() {
     tray.setContextMenu(contextMenu);
 }
 
+function compareVersions(a, b) {
+    const pa = String(a).split(".").map((part) => parseInt(part, 10) || 0);
+    const pb = String(b).split(".").map((part) => parseInt(part, 10) || 0);
+    for (let i = 0; i < 3; i++) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff;
+    }
+    return 0;
+}
+
 // 버전 체커 함수
 async function checkVersion() {
     try {
@@ -407,7 +417,7 @@ async function checkVersion() {
                             const response = JSON.parse(data);
                             const serverVersion = typeof response.version === "string" ? response.version.trim() : "";
                             const isSafeVersion = /^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$/.test(serverVersion);
-                            resolve(isSafeVersion && serverVersion !== APP_VERSION ? serverVersion : null);
+                            resolve(isSafeVersion && compareVersions(serverVersion, APP_VERSION) > 0 ? serverVersion : null);
                         } else {
                             resolve(null);
                         }
