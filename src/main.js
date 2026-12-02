@@ -847,6 +847,9 @@ function setupIpcHandlers() {
             await ensureHttpServerStarted();
             if (httpServer) httpServer.setUnlocked(isUnlocked);
 
+            startAutoLock();
+            startVaultDiskSync();
+
             return { success: true };
         } catch (error) {
             return { success: false, error: error.message };
