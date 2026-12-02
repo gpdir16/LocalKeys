@@ -633,63 +633,6 @@ function initializeApp() {
             }
         });
     }
-
-    // CLI 자동 설치 시도 (백그라운드에서 조용히)
-    try {
-        const cliPath = path.join(__dirname, "..", "cli", "localkeys.js");
-
-        // CLI 파일이 존재하면 자동으로 설치 시도
-        if (fs.existsSync(cliPath)) {
-            // 실행 권한 부여 (Unix 계열만)
-            if (os.platform() !== "win32") {
-                try {
-                    fs.chmodSync(cliPath, "755");
-                } catch (error) {
-                    // 권한 설정 실패 시 무시
-                }
-            }
-
-            // 독립 CLI 자동 설치 시도 (silent)
-            try {
-                const createStandaloneCli = (cliJsPath, electronPath) => {
-                    if (os.platform() === "win32") {
-                        return `@echo off
-set ELECTRON_RUN_AS_NODE=1
-"${electronPath}" "${cliJsPath}" %*`;
-                    } else {
-                        return `#!/bin/bash
-ELECTRON_RUN_AS_NODE=1 "${electronPath}" "${cliJsPath}" "$@"`;
-                    }
-                };
-
-                const homeDir = os.homedir();
-                let targetDir = null;
-
-                if (os.platform() === "win32") {
-                    targetDir = path.join(homeDir, "bin");
-                } else {
-                    targetDir = path.join(homeDir, ".local", "bin");
-                }
-
-                if (!fs.existsSync(targetDir)) {
-                    fs.mkdirSync(targetDir, { recursive: true });
-                }
-
-                const targetPath = path.join(targetDir, os.platform() === "win32" ? "localkeys.cmd" : "localkeys");
-                const standaloneContent = createStandaloneCli(cliPath, process.execPath);
-
-                fs.writeFileSync(targetPath, standaloneContent);
-
-                if (os.platform() !== "win32") {
-                    fs.chmodSync(targetPath, "755");
-                }
-            } catch (error) {
-                // 설치 실패 시 무시
-            }
-        }
-    } catch (error) {
-        // CLI 자동 설치 실패 시 무시
-    }
 }
 
 // Vault 잠금
