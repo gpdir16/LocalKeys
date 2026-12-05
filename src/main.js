@@ -1711,16 +1711,15 @@ function setupIpcHandlers() {
                     for (const configPath of shellConfigs) {
                         try {
                             if (fs.existsSync(configPath)) {
-                                let content = fs.readFileSync(configPath, "utf8");
-                                const originalContent = content;
+                                const originalContent = fs.readFileSync(configPath, "utf8");
 
-                                // LocalKeys 관련 PATH 라인 제거
-                                const lines = content.split("\n");
-                                const filteredLines = lines.filter((line) => !line.includes(localBinPath) && !line.includes("# LocalKeys CLI"));
+                                // LocalKeys가 추가한 PATH 라인만 제거
+                                const pathLine = `export PATH="$PATH:${localBinPath}"`;
+                                const lines = originalContent.split("\n");
+                                const filteredLines = lines.filter((line) => line.trim() !== pathLine && line.trim() !== "# LocalKeys CLI");
 
                                 if (lines.length !== filteredLines.length) {
-                                    content = filteredLines.join("\n").replace(/\n{3,}/g, "\n\n");
-                                    fs.writeFileSync(configPath, content);
+                                    fs.writeFileSync(configPath, filteredLines.join("\n").replace(/\n{3,}/g, "\n\n"));
                                     pathRemoved = true;
                                     modifiedConfigs.push(path.basename(configPath));
                                 }
