@@ -1857,6 +1857,14 @@ function showApprovalDialog(projectName, keys, action = "read") {
         };
 
         try {
+            if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) {
+                if (process.platform === "darwin") {
+                    app.dock.show();
+                }
+                mainWindow.show();
+                mainWindow.focus();
+            }
+
             approvalWindow = new BrowserWindow({
                 width: 450,
                 height: 330,
