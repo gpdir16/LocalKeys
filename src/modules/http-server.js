@@ -164,7 +164,7 @@ class HttpServer {
 
     parseRequestBody(req) {
         return new Promise((resolve, reject) => {
-            let body = "";
+            const chunks = [];
             let totalLength = 0;
             const MAX_BODY_SIZE = 1024 * 1024; // 1MB
 
@@ -175,12 +175,12 @@ class HttpServer {
                     reject(new Error("Request too large"));
                     return;
                 }
-                body += chunk.toString("utf8");
+                chunks.push(chunk);
             });
 
             req.on("end", () => {
                 try {
-                    resolve(JSON.parse(body));
+                    resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
                 } catch (error) {
                     reject(new Error("Invalid JSON"));
                 }
