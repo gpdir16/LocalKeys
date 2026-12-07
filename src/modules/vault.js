@@ -358,11 +358,25 @@ class Vault {
         };
     }
 
+    projectExists(projectName) {
+        this._ensureUnlocked();
+        return Boolean(this.data.projects[projectName]);
+    }
+
+    secretExists(projectName, key) {
+        this._ensureUnlocked();
+        return this.data.projects[projectName]?.secrets?.[key] !== undefined;
+    }
+
     setSecret(projectName, key, value, expiresAt = null) {
         this._ensureUnlocked();
 
         if (!this.data.projects[projectName]) {
             throw new Error(`Project '${projectName}' does not exist`);
+        }
+
+        if (typeof key !== "string" || !key.trim()) {
+            throw new Error("Secret key cannot be empty");
         }
 
         const now = new Date().toISOString();

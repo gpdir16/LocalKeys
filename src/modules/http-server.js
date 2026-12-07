@@ -258,8 +258,14 @@ class HttpServer {
                 case "getBatchSecrets":
                     if (!this.isUnlocked || !vault) {
                         result = VAULT_LOCKED;
+                    } else if (!vault.projectExists(safeData.projectName)) {
+                        result = { success: false, error: `Project '${safeData.projectName}' does not exist` };
                     } else {
                         const keys = Array.isArray(safeData.keys) ? safeData.keys.filter((k) => typeof k === "string") : [];
+                        if (keys.length === 0) {
+                            result = { success: true, data: {} };
+                            break;
+                        }
                         const approvalResult = await this.requestBatchApproval(safeData.projectName, keys, "read");
 
                         if (approvalResult.approved) {
@@ -280,6 +286,10 @@ class HttpServer {
                 case "getSecret":
                     if (!this.isUnlocked || !vault) {
                         result = VAULT_LOCKED;
+                    } else if (!vault.projectExists(safeData.projectName)) {
+                        result = { success: false, error: `Project '${safeData.projectName}' does not exist` };
+                    } else if (!vault.secretExists(safeData.projectName, safeData.key)) {
+                        result = { success: false, error: `Secret '${safeData.key}' does not exist in project '${safeData.projectName}'` };
                     } else {
                         const approvalResult = await this.requestBatchApproval(safeData.projectName, [safeData.key], "read");
 
@@ -296,6 +306,10 @@ class HttpServer {
                 case "setSecret":
                     if (!this.isUnlocked || !vault) {
                         result = VAULT_LOCKED;
+                    } else if (!vault.projectExists(safeData.projectName)) {
+                        result = { success: false, error: `Project '${safeData.projectName}' does not exist` };
+                    } else if (typeof safeData.key !== "string" || !safeData.key.trim()) {
+                        result = { success: false, error: "Secret key cannot be empty" };
                     } else {
                         const approvalResult = await this.requestBatchApproval(safeData.projectName, [safeData.key], "write");
                         if (approvalResult.approved) {
