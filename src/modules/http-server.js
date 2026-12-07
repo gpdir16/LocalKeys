@@ -76,7 +76,10 @@ class HttpServer {
                 this.server.close(() => {
                     try {
                         if (fs.existsSync(SERVER_INFO_PATH)) {
-                            fs.unlinkSync(SERVER_INFO_PATH);
+                            const current = JSON.parse(fs.readFileSync(SERVER_INFO_PATH, "utf8"));
+                            if (current.port === this.port) {
+                                fs.unlinkSync(SERVER_INFO_PATH);
+                            }
                         }
                     } catch {}
 
