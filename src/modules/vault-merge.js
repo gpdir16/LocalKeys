@@ -157,6 +157,10 @@ function snapshotSecretForBaseline(secret) {
     return p ? JSON.parse(JSON.stringify(p)) : null;
 }
 
+function projectMetaMatchesBaseline(localProj, baselineProj) {
+    return (localProj?.autoApproveCli === true) === (baselineProj?.autoApproveCli === true);
+}
+
 function projectSecretsMatchBaseline(localProj, baselineProj) {
     const ls = localProj?.secrets && typeof localProj.secrets === "object" ? localProj.secrets : {};
     const bs = baselineProj?.secrets && typeof baselineProj.secrets === "object" ? baselineProj.secrets : {};
@@ -193,7 +197,7 @@ function mergeVaultThreeWay(localData, remoteData, baselineData) {
         if (!hasR) {
             if (!hasL) continue;
             if (baseP) {
-                if (!projectSecretsMatchBaseline(lp[pname], baseP)) {
+                if (!projectSecretsMatchBaseline(lp[pname], baseP) || !projectMetaMatchesBaseline(lp[pname], baseP)) {
                     pushConflict({ kind: "project", project: pname, reason: "remote_deleted_project_local_changed" });
                 }
             }
@@ -327,6 +331,15 @@ function mergeVaultThreeWay(localData, remoteData, baselineData) {
             ...deepClone(lp[pname]),
             secrets: mergedSecrets,
         };
+        const localAuto = lp[pname].autoApproveCli === true;
+        const remoteAuto = rp[pname].autoApproveCli === true;
+        const baseAuto = baseP?.autoApproveCli === true;
+        let mergedAuto;
+        if (localAuto === remoteAuto) mergedAuto = localAuto;
+        else if (baseP) mergedAuto = localAuto === baseAuto ? remoteAuto : localAuto;
+        else mergedAuto = localAuto || remoteAuto;
+        if (mergedAuto) out[pname].autoApproveCli = true;
+        else delete out[pname].autoApproveCli;
     }
 
     merged.projects = out;
@@ -362,11 +375,12 @@ function mergeFavoritesThreeWayMerge(localFav, remoteFav, baselineFav) {
 }
 
 // conflictChoices: 키 "project::secretKey", 값 'local' | 'remote'
-function mergeVaultData(localData, remoteData, conflictChoices) {
+function mergeVaultData(localData, remoteData, conflictChoices, baselineData = null) {
     const merged = deepClone(localData);
     const lp = merged.projects || Object.create(null);
     merged.projects = lp;
     const rp = remoteData?.projects && typeof remoteData.projects === "object" ? remoteData.projects : {};
+    const bp = baselineData?.projects && typeof baselineData.projects === "object" ? baselineData.projects : {};
 
     for (const [pname, rproj] of Object.entries(rp)) {
         if (!rproj || typeof rproj !== "object") continue;
@@ -391,6 +405,19 @@ function mergeVaultData(localData, remoteData, conflictChoices) {
                 }
             }
         }
+
+        const localAuto = lp[pname].autoApproveCli === true;
+        const remoteAuto = rproj.autoApproveCli === true;
+        const baseP = bp[pname];
+        let mergedAuto = localAuto;
+        if (localAuto === remoteAuto) {
+            mergedAuto = localAuto;
+        } else if (baseP) {
+            const baseAuto = baseP.autoApproveCli === true;
+            mergedAuto = localAuto === baseAuto ? remoteAuto : localAuto;
+        }
+        if (mergedAuto) lp[pname].autoApproveCli = true;
+        else delete lp[pname].autoApproveCli;
     }
 
     merged.favorites = mergeFavoritesUnion(localData.favorites, remoteData.favorites, lp);
@@ -421,11 +448,23 @@ function favoritesEqual(a, b) {
     return JSON.stringify(normalizeFavoritesForCompare(a)) === JSON.stringify(normalizeFavoritesForCompare(b));
 }
 
-// 프로젝트/시크릿 diff 행이 없고 즐겨찾기도 같으면, 암호문만 다른(metadata) 충돌로 보고 UI 없이 재동기화 가능
+function projectMetaEqual(localData, remoteData) {
+    const lp = localData?.projects && typeof localData.projects === "object" ? localData.projects : {};
+    const rp = remoteData?.projects && typeof remoteData.projects === "object" ? remoteData.projects : {};
+    const names = new Set([...Object.keys(lp), ...Object.keys(rp)]);
+    for (const name of names) {
+        if ((lp[name]?.autoApproveCli === true) !== (rp[name]?.autoApproveCli === true)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// 프로젝트/시크릿 diff 행이 없고 즐겨찾기와 프로젝트 설정도 같으면, 암호문만 다른(metadata) 충돌로 보고 UI 없이 재동기화 가능
 function isSilentResolvable(localData, remoteData) {
     const d = buildVaultDiff(localData, remoteData);
     if (d.rows.length > 0) return false;
-    return favoritesEqual(localData.favorites, remoteData.favorites);
+    return favoritesEqual(localData.favorites, remoteData.favorites) && projectMetaEqual(localData, remoteData);
 }
 
 module.exports = {

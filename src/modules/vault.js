@@ -42,7 +42,7 @@ class Vault {
             for (const [k, v] of Object.entries(sec)) {
                 snap[k] = snapshotSecretForBaseline(v);
             }
-            this._syncBaseline.projects[name] = { secrets: snap };
+            this._syncBaseline.projects[name] = { secrets: snap, autoApproveCli: proj?.autoApproveCli === true };
         }
         this._syncBaseline.favorites = normalizeFavoritesForCompare(this.data.favorites);
     }
@@ -800,6 +800,10 @@ class Vault {
         } catch (error) {
             return true;
         }
+    }
+
+    getSyncBaseline() {
+        return this._syncBaseline ? JSON.parse(JSON.stringify(this._syncBaseline)) : null;
     }
 
     // 병합 UI용: 임의 데이터를 현재 금고와 동일 규칙으로 정규화한 복사본

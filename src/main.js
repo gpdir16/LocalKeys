@@ -1394,7 +1394,7 @@ function setupIpcHandlers() {
         try {
             const local = JSON.parse(JSON.stringify(vault.data));
             const remote = vault.peekRemoteData();
-            const merged = mergeVaultData(local, remote, conflicts);
+            const merged = mergeVaultData(local, remote, conflicts, vault.getSyncBaseline());
             vault.applyMergedData(merged);
             await vault.saveNow({ force: true });
             return { success: true };
