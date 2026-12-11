@@ -137,11 +137,12 @@
                 sameEl.hidden = true;
                 hintEl.hidden = false;
                 btnSaveSync.hidden = true;
-                // 같은 키에 세션·디스크 값이 모두 있고 다른 경우(conflict)가 없을 때만 자동 병합 가능
                 const canAutoMerge = conflictRows.length === 0;
-                btnApply.hidden = !canAutoMerge;
+                btnApply.hidden = false;
                 hintEl.textContent = canAutoMerge ? t("vault.merge.autoMergeHint") : t("vault.merge.conflictHint");
+                btnApply.textContent = canAutoMerge ? t("vault.merge.applyMerge") : t("vault.merge.applyChoices");
 
+                let conflictIndex = 0;
                 for (const row of rows) {
                     const tr = document.createElement("tr");
 
@@ -154,11 +155,13 @@
                         `;
                     } else if (row.status === "conflict") {
                         tr.classList.add("lk-vault-merge-row-conflict");
+                        tr.dataset.conflictId = row.id;
+                        const radioName = `lk-conflict-${conflictIndex++}`;
                         tr.innerHTML = `
                             <td>${esc(row.project)}</td>
                             <td>${esc(row.key)}</td>
-                            <td><code>${esc(row.localPreview)}</code></td>
-                            <td><code>${esc(row.remotePreview)}</code></td>
+                            <td><label><input type="radio" name="${radioName}" value="local" checked /> <code>${esc(row.localPreview)}</code></label></td>
+                            <td><label><input type="radio" name="${radioName}" value="remote" /> <code>${esc(row.remotePreview)}</code></label></td>
                         `;
                     } else {
                         tr.innerHTML = `
@@ -186,7 +189,14 @@
             });
 
             btnApply.addEventListener("click", async () => {
-                const r = await window.localkeys.vault.applyMerge({ conflicts: {} });
+                const conflicts = {};
+                for (const tr of tbody.querySelectorAll(".lk-vault-merge-row-conflict")) {
+                    const checked = tr.querySelector('input[type="radio"]:checked');
+                    if (tr.dataset.conflictId && checked) {
+                        conflicts[tr.dataset.conflictId] = checked.value;
+                    }
+                }
+                const r = await window.localkeys.vault.applyMerge({ conflicts });
                 if (r.success) window.location.reload();
                 else window.alert(trMerge(t, "vault.merge.mergeFailed", r.error || ""));
             });
