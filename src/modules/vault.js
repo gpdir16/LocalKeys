@@ -265,7 +265,32 @@ class Vault {
             secretCount: Object.keys(this.data.projects[name].secrets || {}).length,
             createdAt: this.data.projects[name].createdAt,
             updatedAt: this.data.projects[name].updatedAt,
+            autoApproveCli: this.data.projects[name].autoApproveCli === true,
         }));
+    }
+
+    setProjectAutoApprove(projectName, enabled) {
+        this._ensureUnlocked();
+
+        if (!this.data.projects[projectName]) {
+            throw new Error(`Project '${projectName}' does not exist`);
+        }
+
+        if (enabled) {
+            this.data.projects[projectName].autoApproveCli = true;
+        } else {
+            delete this.data.projects[projectName].autoApproveCli;
+        }
+
+        const now = new Date().toISOString();
+        this.data.projects[projectName].updatedAt = now;
+        this.data.updatedAt = now;
+        this._scheduleAutoSave();
+    }
+
+    isProjectAutoApproveEnabled(projectName) {
+        this._ensureUnlocked();
+        return this.data.projects[projectName]?.autoApproveCli === true;
     }
 
     createProject(name) {

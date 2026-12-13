@@ -46,6 +46,7 @@ const api = {
         get: () => ipcRenderer.invoke("projects:get"),
         create: (name) => ipcRenderer.invoke("project:create", name),
         delete: (name) => ipcRenderer.invoke("project:delete", name),
+        setAutoApprove: (name, enabled) => ipcRenderer.invoke("project:setAutoApprove", name, enabled),
     },
 
     // 시크릿 관리

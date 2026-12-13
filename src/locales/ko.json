@@ -53,6 +53,13 @@
             "confirm": "프로젝트 \"{{name}}\"을(를) 삭제하시겠습니까? 이 프로젝트의 모든 시크릿도 함께 삭제됩니다.",
             "deleteBtn": "프로젝트 삭제"
         },
+        "autoApprove": {
+            "enable": "CLI 자동 허용",
+            "disable": "CLI 승인 요구",
+            "enabled": "\"{{name}}\" 프로젝트의 CLI 접근을 자동 허용합니다",
+            "disabled": "\"{{name}}\" 프로젝트는 CLI 승인이 필요합니다",
+            "failed": "승인 설정을 변경하지 못했습니다"
+        },
         "time": {
             "today": "오늘",
             "yesterday": "어제",

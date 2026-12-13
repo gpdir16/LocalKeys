@@ -222,7 +222,7 @@ class HttpServer {
                         if (keys.length === 0) {
                             result = { success: true, data: [] };
                         } else {
-                            const approvalResult = await this.requestBatchApproval(safeData.projectName, keys, "read");
+                            const approvalResult = await this.requestBatchApproval(vault, safeData.projectName, keys, "read");
                             if (approvalResult.approved) {
                                 result = { success: true, data: keys };
                             } else {
@@ -243,7 +243,7 @@ class HttpServer {
                         if (keys.length === 0) {
                             result = { success: true, data: {} };
                         } else {
-                            const approvalResult = await this.requestBatchApproval(safeData.projectName, keys, "read");
+                            const approvalResult = await this.requestBatchApproval(vault, safeData.projectName, keys, "read");
 
                             if (approvalResult.approved) {
                                 result = { success: true, data: secrets };
@@ -266,7 +266,7 @@ class HttpServer {
                             result = { success: true, data: {} };
                             break;
                         }
-                        const approvalResult = await this.requestBatchApproval(safeData.projectName, keys, "read");
+                        const approvalResult = await this.requestBatchApproval(vault, safeData.projectName, keys, "read");
 
                         if (approvalResult.approved) {
                             const secrets = Object.create(null);
@@ -291,7 +291,7 @@ class HttpServer {
                     } else if (!vault.secretExists(safeData.projectName, safeData.key)) {
                         result = { success: false, error: `Secret '${safeData.key}' does not exist in project '${safeData.projectName}'` };
                     } else {
-                        const approvalResult = await this.requestBatchApproval(safeData.projectName, [safeData.key], "read");
+                        const approvalResult = await this.requestBatchApproval(vault, safeData.projectName, [safeData.key], "read");
 
                         if (approvalResult.approved) {
                             const value = vault.getSecret(safeData.projectName, safeData.key);
@@ -311,7 +311,7 @@ class HttpServer {
                     } else if (typeof safeData.key !== "string" || !safeData.key.trim()) {
                         result = { success: false, error: "Secret key cannot be empty" };
                     } else {
-                        const approvalResult = await this.requestBatchApproval(safeData.projectName, [safeData.key], "write");
+                        const approvalResult = await this.requestBatchApproval(vault, safeData.projectName, [safeData.key], "write");
                         if (approvalResult.approved) {
                             vault.setSecret(safeData.projectName, safeData.key, safeData.value);
                             await vault.saveNow();
@@ -364,7 +364,12 @@ class HttpServer {
         this.approvalCallback = callback;
     }
 
-    async requestBatchApproval(projectName, keys, action = "read") {
+    async requestBatchApproval(vault, projectName, keys, action = "read") {
+        if (vault && vault.isProjectAutoApproveEnabled(projectName)) {
+            this.logger.logAccess(`Access auto-approved (${action})`, projectName, keys.join(", "));
+            return { approved: true };
+        }
+
         if (!this.approvalCallback) {
             return { approved: false, reason: "No approval handler available" };
         }

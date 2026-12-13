@@ -53,6 +53,13 @@
             "confirm": "Are you sure you want to delete project \"{{name}}\"? This will also delete all secrets in this project.",
             "deleteBtn": "Delete Project"
         },
+        "autoApprove": {
+            "enable": "Auto-approve CLI access",
+            "disable": "Require CLI approval",
+            "enabled": "CLI access auto-approved for \"{{name}}\"",
+            "disabled": "CLI approval required for \"{{name}}\"",
+            "failed": "Failed to update approval setting"
+        },
         "time": {
             "today": "today",
             "yesterday": "yesterday",

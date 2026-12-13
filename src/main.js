@@ -937,6 +937,16 @@ function setupIpcHandlers() {
         }
     });
 
+    ipcMain.handle("project:setAutoApprove", (event, name, enabled) => {
+        if (!isUnlocked) return { success: false, error: "Vault is locked" };
+        try {
+            getVault().setProjectAutoApprove(name, enabled === true);
+            return { success: true };
+        } catch (error) {
+            return { success: false, error: error.message };
+        }
+    });
+
     // 시크릿 목록 가져오기
     ipcMain.handle("secrets:get", (event, projectName) => {
         if (!isUnlocked) return { success: false, error: "Vault is locked" };

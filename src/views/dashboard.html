@@ -494,9 +494,25 @@
 
                     dropdownMenu.className = "dropdown-menu hidden";
 
+                    const autoApproveBtn = document.createElement("button");
+
+                    autoApproveBtn.className = "dropdown-item auto-approve-btn";
+
+                    autoApproveBtn.textContent = project.autoApproveCli
+                        ? i18n.t("dashboard.autoApprove.disable")
+                        : i18n.t("dashboard.autoApprove.enable");
+
+                    autoApproveBtn.onclick = (e) => {
+                        e.stopPropagation();
+
+                        toggleProjectAutoApprove(project.name);
+                    };
+
+                    dropdownMenu.appendChild(autoApproveBtn);
+
                     const deleteBtn = document.createElement("button");
 
-                    deleteBtn.className = "dropdown-item";
+                    deleteBtn.className = "dropdown-item delete-btn";
 
                     deleteBtn.textContent = i18n.t("dashboard.deleteProject.deleteBtn");
 
@@ -657,7 +673,18 @@
 
                     card.onclick = () => openProject(project.name);
 
-                    const deleteBtn = card.querySelector(".dropdown-menu .dropdown-item");
+                    const autoApproveBtn = card.querySelector(".auto-approve-btn");
+                    if (autoApproveBtn) {
+                        autoApproveBtn.textContent = project.autoApproveCli
+                            ? i18n.t("dashboard.autoApprove.disable")
+                            : i18n.t("dashboard.autoApprove.enable");
+                        autoApproveBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            toggleProjectAutoApprove(project.name);
+                        };
+                    }
+
+                    const deleteBtn = card.querySelector(".delete-btn");
                     if (deleteBtn) {
                         deleteBtn.onclick = (e) => {
                             e.stopPropagation();
@@ -812,6 +839,26 @@
                         }
                     } catch (error) {
                         console.error("Failed to toggle favorite:", error);
+                    }
+                }
+
+                // 프로젝트 자동 승인 토글
+                async function toggleProjectAutoApprove(projectName) {
+                    const project = projects.find((p) => p.name === projectName);
+                    if (!project) return;
+                    const nextEnabled = !project.autoApproveCli;
+                    try {
+                        const result = await window.localkeys.projects.setAutoApprove(projectName, nextEnabled);
+                        if (result.success) {
+                            await loadProjects();
+                            notificationManager.success(
+                                i18n.t(nextEnabled ? "dashboard.autoApprove.enabled" : "dashboard.autoApprove.disabled", { name: projectName }),
+                            );
+                        } else {
+                            notificationManager.error(i18n.t("dashboard.autoApprove.failed"));
+                        }
+                    } catch (error) {
+                        notificationManager.error(i18n.t("dashboard.autoApprove.failed"));
                     }
                 }
 
