@@ -994,8 +994,6 @@
 
                         const apiMethod = isInstalling ? window.localkeys.cli.install : window.localkeys.cli.uninstall;
 
-                        const successPrefix = isInstalling ? "installation" : "uninstallation";
-
                         setCliButtonState(loadingText, true, "0.6", null);
 
                         const result = await apiMethod();
