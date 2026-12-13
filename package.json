@@ -41,7 +41,8 @@
         },
         "files": [
             "src/**/*",
-            "cli/**/*"
+            "cli/**/*",
+            "skill/**/*"
         ],
         "asarUnpack": [
             "**/node_modules/electron-context-menu/**",

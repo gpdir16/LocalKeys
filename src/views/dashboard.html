@@ -112,6 +112,7 @@
                         </button>
                         <div class="dropdown-menu hidden" id="dropdown-settings">
                             <button class="dropdown-item" id="install-cli-btn">Install CLI</button>
+                            <button class="dropdown-item" id="install-skill-btn">Install Agent Skill</button>
                             <button class="dropdown-item" id="settings-btn">Settings</button>
                         </div>
                     </div>
@@ -256,6 +257,7 @@
                 document.getElementById("logs-btn").textContent = i18n.t("dashboard.logs");
                 document.getElementById("lock-btn").textContent = i18n.t("dashboard.lock");
                 document.getElementById("install-cli-btn").textContent = i18n.t("dashboard.installCli");
+                document.getElementById("install-skill-btn").textContent = i18n.t("dashboard.installSkill");
                 document.getElementById("settings-btn").textContent = i18n.t("dashboard.settings");
                 document.getElementById("search-input").placeholder = i18n.t("dashboard.searchPlaceholder");
                 document.getElementById("modal-title").textContent = i18n.t("dashboard.addProjectModal.title");
@@ -305,6 +307,8 @@
                 const lockBtn = document.getElementById("lock-btn");
 
                 const installCliBtn = document.getElementById("install-cli-btn");
+
+                const installSkillBtn = document.getElementById("install-skill-btn");
 
                 const addProjectModal = document.getElementById("add-project-modal");
 
@@ -1052,6 +1056,53 @@
                     }
                 };
 
+                // 스킬 버튼 상태 관리
+                const setSkillButtonState = (text, disabled, opacity, onclick) => {
+                    installSkillBtn.textContent = text;
+                    installSkillBtn.disabled = disabled;
+                    installSkillBtn.style.opacity = opacity;
+                    installSkillBtn.onclick = onclick;
+                };
+
+                async function handleSkillAction(action) {
+                    const isInstalling = action === "install";
+                    const loadingText = i18n.t(isInstalling ? "dashboard.installing" : "dashboard.uninstalling");
+                    const apiMethod = isInstalling ? window.localkeys.skill.install : window.localkeys.skill.uninstall;
+
+                    setSkillButtonState(loadingText, true, "0.6", null);
+
+                    try {
+                        const result = await apiMethod();
+
+                        if (result.success) {
+                            notificationManager.success(result.message);
+                        } else {
+                            notificationManager.error(result.error);
+                        }
+                    } catch (error) {
+                        notificationManager.error(i18n.t("dashboard.notifications.skillActionFailed", { error: error.message }));
+                    }
+
+                    await checkSkillStatus();
+                }
+
+                async function checkSkillStatus() {
+                    try {
+                        const result = await window.localkeys.skill.check();
+                        if (result.installed) {
+                            setSkillButtonState(i18n.t("dashboard.uninstallSkill"), false, "1", () => {
+                                if (confirm(i18n.t("dashboard.confirmUninstallSkill"))) {
+                                    handleSkillAction("uninstall");
+                                }
+                            });
+                        } else {
+                            setSkillButtonState(i18n.t("dashboard.installSkill"), false, "1", () => handleSkillAction("install"));
+                        }
+                    } catch (error) {
+                        setSkillButtonState(i18n.t("dashboard.installSkill"), false, "1", () => handleSkillAction("install"));
+                    }
+                }
+
                 // ===== 금고 선택기 =====
 
                 // 모달 헬퍼
@@ -1403,6 +1454,8 @@
                 loadProjects();
 
                 checkCliStatus();
+
+                checkSkillStatus();
             });
         </script>
     </body>

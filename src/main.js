@@ -34,6 +34,10 @@ let vaultDiskSyncIntervalId = null;
 const LOCALKEYS_DIR = path.join(os.homedir(), ".localkeys");
 const SETTINGS_FILE = path.join(LOCALKEYS_DIR, "settings.json");
 
+const getSkillSourcePath = () => path.join(__dirname, "..", "skill", "localkeys", "SKILL.md");
+const getSkillTargetDir = () => path.join(os.homedir(), ".agents", "skills", "localkeys");
+const getSkillTargetPath = () => path.join(getSkillTargetDir(), "SKILL.md");
+
 // 기본 설정값
 const DEFAULT_SETTINGS = {
     checkForUpdates: true,
@@ -1759,6 +1763,54 @@ function setupIpcHandlers() {
                   : "CLI not found. Already uninstalled or not installed.";
 
             return { success: true, message };
+        } catch (error) {
+            return { success: false, error: error.message };
+        }
+    });
+
+    // 에이전트 스킬 설치 상태 확인
+    ipcMain.handle("skill:check", () => {
+        try {
+            return { installed: fs.existsSync(getSkillTargetPath()) };
+        } catch (error) {
+            return { installed: false };
+        }
+    });
+
+    // 에이전트 스킬 설치
+    ipcMain.handle("skill:install", () => {
+        try {
+            const sourcePath = getSkillSourcePath();
+            if (!fs.existsSync(sourcePath)) {
+                return { success: false, error: i18n ? i18n.t("cli.errors.fileNotFound") : "Skill file not found" };
+            }
+            fs.mkdirSync(getSkillTargetDir(), { recursive: true });
+            fs.copyFileSync(sourcePath, getSkillTargetPath());
+            return { success: true, message: i18n ? i18n.t("cli.skill.install.success") : "Agent skill installed successfully." };
+        } catch (error) {
+            return { success: false, error: error.message };
+        }
+    });
+
+    // 에이전트 스킬 제거
+    ipcMain.handle("skill:uninstall", () => {
+        try {
+            const targetPath = getSkillTargetPath();
+            const removed = fs.existsSync(targetPath);
+            if (removed) {
+                fs.unlinkSync(targetPath);
+                try {
+                    fs.rmdirSync(getSkillTargetDir());
+                } catch {}
+            }
+            return {
+                success: true,
+                message: i18n
+                    ? i18n.t(removed ? "cli.skill.uninstall.success" : "cli.skill.uninstall.notFound")
+                    : removed
+                      ? "Agent skill uninstalled successfully."
+                      : "Agent skill not found.",
+            };
         } catch (error) {
             return { success: false, error: error.message };
         }

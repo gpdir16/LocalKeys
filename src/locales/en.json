@@ -28,6 +28,8 @@
         "settings": "Settings",
         "installCli": "Install CLI",
         "uninstallCli": "Uninstall CLI",
+        "installSkill": "Install Agent Skill",
+        "uninstallSkill": "Uninstall Agent Skill",
         "installing": "Installing...",
         "uninstalling": "Uninstalling...",
         "searchPlaceholder": "Search projects...",
@@ -69,6 +71,7 @@
         "secretCount": "{{count}} secrets",
         "updated": "Updated {{time}}",
         "confirmUninstallCli": "Are you sure you want to uninstall the LocalKeys CLI?",
+        "confirmUninstallSkill": "Are you sure you want to remove the LocalKeys agent skill?",
         "notifications": {
             "projectCreated": "Project \"{{name}}\" created successfully",
             "projectDeleted": "Project \"{{name}}\" deleted successfully",
@@ -78,6 +81,7 @@
             "enterName": "Please enter a project name",
             "projectExists": "A project with this name already exists",
             "cliInstallFailed": "CLI {{action}} failed: {{error}}",
+            "skillActionFailed": "Agent skill update failed: {{error}}",
             "lockError": "Error locking vault: {{error}}",
             "favoriteAdded": "Added to favorites",
             "favoriteRemoved": "Removed from favorites"
@@ -217,6 +221,15 @@
         "errors": {
             "fileNotFound": "CLI file not found",
             "noSuitablePath": "CLI installation failed: Cannot find suitable path"
+        },
+        "skill": {
+            "install": {
+                "success": "Agent skill installed successfully."
+            },
+            "uninstall": {
+                "success": "Agent skill uninstalled successfully.",
+                "notFound": "Agent skill not found."
+            }
         }
     },
     "tray": {

@@ -86,6 +86,13 @@ const api = {
         check: () => ipcRenderer.invoke("cli:check"),
     },
 
+    // 에이전트 스킬 관리
+    skill: {
+        install: () => ipcRenderer.invoke("skill:install"),
+        uninstall: () => ipcRenderer.invoke("skill:uninstall"),
+        check: () => ipcRenderer.invoke("skill:check"),
+    },
+
     // 승인 다이얼로그
     approval: {
         onResponse: (callback) => ipcRenderer.on("approval:response", callback),

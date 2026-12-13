@@ -28,6 +28,8 @@
         "settings": "설정",
         "installCli": "CLI 설치",
         "uninstallCli": "CLI 제거",
+        "installSkill": "에이전트 스킬 설치",
+        "uninstallSkill": "에이전트 스킬 제거",
         "installing": "설치 중...",
         "uninstalling": "제거 중...",
         "searchPlaceholder": "프로젝트 검색...",
@@ -69,6 +71,7 @@
         "secretCount": "{{count}}개의 시크릿",
         "updated": "{{time}} 업데이트됨",
         "confirmUninstallCli": "LocalKeys CLI를 제거하시겠습니까?",
+        "confirmUninstallSkill": "LocalKeys 에이전트 스킬을 제거하시겠습니까?",
         "notifications": {
             "projectCreated": "프로젝트 \"{{name}}\"이(가) 생성되었습니다",
             "projectDeleted": "프로젝트 \"{{name}}\"이(가) 삭제되었습니다",
@@ -78,6 +81,7 @@
             "enterName": "프로젝트 이름을 입력하세요",
             "projectExists": "이미 같은 이름의 프로젝트가 존재합니다",
             "cliInstallFailed": "CLI {{action}} 실패: {{error}}",
+            "skillActionFailed": "에이전트 스킬 변경 실패: {{error}}",
             "lockError": "금고 잠금 오류: {{error}}",
             "favoriteAdded": "즐겨찾기에 추가되었습니다",
             "favoriteRemoved": "즐겨찾기에서 제거되었습니다"
@@ -217,6 +221,15 @@
         "errors": {
             "fileNotFound": "CLI 파일을 찾을 수 없습니다",
             "noSuitablePath": "CLI 설치 실패: 적절한 경로를 찾을 수 없습니다"
+        },
+        "skill": {
+            "install": {
+                "success": "에이전트 스킬이 성공적으로 설치되었습니다."
+            },
+            "uninstall": {
+                "success": "에이전트 스킬이 성공적으로 제거되었습니다.",
+                "notFound": "에이전트 스킬을 찾을 수 없습니다."
+            }
         }
     },
     "tray": {
