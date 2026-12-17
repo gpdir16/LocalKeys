@@ -9,16 +9,15 @@ const http = require("http");
 // CLI 인자 파싱
 const rawArgs = process.argv.slice(2);
 
-// --vault 옵션 추출
+// --vault 옵션 추출 (명령 앞의 옵션만 처리)
 let vaultName = null;
-const args = rawArgs.filter((arg) => {
-    const match = arg.match(/^--vault=(.+)$/);
-    if (match) {
-        vaultName = match[1];
-        return false;
-    }
-    return true;
-});
+const args = [...rawArgs];
+while (args.length > 0) {
+    const match = args[0].match(/^--vault=(.+)$/);
+    if (!match) break;
+    vaultName = match[1];
+    args.shift();
+}
 
 const command = args[0];
 
@@ -165,7 +164,7 @@ async function handleRun() {
         process.exit(1);
     }
 
-    const projectName = args[projectIndex].split("=")[1];
+    const projectName = args[projectIndex].slice("--project=".length);
     let commandToRun = args.slice(projectIndex + 1);
 
     // -- 구분자 제거
@@ -335,6 +334,18 @@ async function handleList() {
 
 // 메인 함수
 async function main() {
+    if (!command || command === "help" || command === "--help" || command === "-h") {
+        showHelp();
+        process.exit(command ? 0 : 1);
+        return;
+    }
+
+    if (!["run", "get", "set", "list", "vaults"].includes(command)) {
+        console.error(`Unknown command: ${command}`);
+        showHelp();
+        process.exit(1);
+    }
+
     // 데이터 디렉토리 확인
     if (!fs.existsSync(LOCALKEYS_DIR)) {
         console.error("Error: LocalKeys is not set up. Please run the GUI application first.");
