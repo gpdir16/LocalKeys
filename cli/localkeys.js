@@ -146,7 +146,7 @@ async function sendRequest(action, data = {}) {
             reject(new Error(`Error: ERROR-${error.message}`));
         });
 
-        req.setTimeout(30000, () => {
+        req.setTimeout(60000, () => {
             req.destroy();
             reject(new Error("Error: Request timed out"));
         });
