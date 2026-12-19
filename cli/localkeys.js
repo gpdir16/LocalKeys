@@ -156,6 +156,32 @@ async function sendRequest(action, data = {}) {
     });
 }
 
+const SHELL_OPERATOR = /^(\|\|?|&&?|;|>>?|<<?|\d?>&\d)$/;
+
+function quoteShellToken(token) {
+    if (process.platform === "win32") {
+        return `"${token.replace(/"/g, '\\"')}"`;
+    }
+    return `'${token.replace(/'/g, "'\\''")}'`;
+}
+
+function buildShellCommand(tokens) {
+    return tokens
+        .map((token, index) => {
+            if (SHELL_OPERATOR.test(token)) return token;
+            if (index === 0 && /^[A-Za-z_][A-Za-z0-9_]*=/.test(token)) return token;
+            return quoteShellToken(token);
+        })
+        .join(" ");
+}
+
+function needsShell(tokens) {
+    return tokens.some((token, index) => {
+        if (SHELL_OPERATOR.test(token)) return true;
+        return index === 0 && /^[A-Za-z_][A-Za-z0-9_]*=/.test(token);
+    });
+}
+
 // run 명령어 처리
 async function handleRun() {
     const projectIndex = args.findIndex((arg) => arg.startsWith("--project="));
@@ -212,11 +238,16 @@ async function handleRun() {
 
         console.log(`\nRunning command: ${commandToRun.join(" ")}\n`);
 
-        const child = spawn(cmd, cmdArgs, {
-            env,
-            stdio: "inherit",
-            shell: true, // allow shell features like pipes/&&/redirects
-        });
+        const child = needsShell(commandToRun)
+            ? spawn(buildShellCommand(commandToRun), {
+                  env,
+                  stdio: "inherit",
+                  shell: true,
+              })
+            : spawn(cmd, cmdArgs, {
+                  env,
+                  stdio: "inherit",
+              });
 
         child.on("error", (error) => {
             console.error(`Failed to start command: ${error.message}`);
