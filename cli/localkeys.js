@@ -276,7 +276,7 @@ async function handleGet() {
         const response = await sendRequest("getSecret", withVault({ projectName, key }));
 
         if (response.success) {
-            console.log(response.data);
+            console.log(JSON.stringify(response.data, null, 2));
         } else {
             console.error(`Error: ${response.error}`);
             process.exit(1);
