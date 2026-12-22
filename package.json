@@ -23,15 +23,17 @@
         "build:linux": "electron-builder --linux"
     },
     "devDependencies": {
-        "electron": "^39.1.1",
-        "electron-builder": "^26.8.1"
+        "electron": "^45.8.2",
+        "electron-builder": "^26.18.0"
     },
     "overrides": {
-        "config-file-ts": {
-            "glob": "^10.5.0"
-        },
         "js-yaml": "^4.1.1",
-        "minimatch": "^10.2.1"
+        "minimatch": "^11.0.21",
+        "tar": "^8.1.12",
+        "plist": "^6.0.1",
+        "app-builder-lib": {
+            "semver": "^7.8.6"
+        }
     },
     "build": {
         "appId": "com.localkeys.app",
