@@ -16,11 +16,13 @@ LocalKeys is free and open source, with lifetime updates included.
 - Both GUI and CLI interfaces
 - Seamless integration with existing dev workflows
 - Mac and Windows support
-- One-time purchase, lifetime updates
+- Free with lifetime updates
 
 ## CLI Usage
 
-The CLI requires the app to be running and the Vault to be unlockable. You’ll see an approval popup in the app.
+The CLI requires the app to be running and the Vault to be unlockable. By default each request opens an approval popup in the app. You can enable auto-approve per project from the project menu on the dashboard to skip the popup for that project.
+
+The dashboard settings menu installs an agent skill to `~/.agents/skills/localkeys/SKILL.md` so AI agents can use the CLI.
 
 ```bash
 # List projects
@@ -29,7 +31,7 @@ localkeys list
 # Set a secret (requires write approval)
 localkeys set myapp API_KEY "sk-1234567890abcdef"
 
-# Get a secret (requires read approval) - outputs `{ value, expiresAt }`
+# Get a secret (requires read approval) - outputs JSON `{ value, expiresAt }`
 localkeys get myapp API_KEY
 
 # Run a command with all project secrets injected as env vars (requires read approval)
