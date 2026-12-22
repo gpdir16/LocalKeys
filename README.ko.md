@@ -4,7 +4,7 @@
 
 LocalKeys는 로컬에서 시크릿(환경 변수)을 암호화해 저장하고, GUI로 관리하면서 CLI에서 승인 기반으로 안전하게 가져올 수 있는 Electron 데스크톱 앱입니다.
 
-LocalKeys는 평생 업데이트가 포함된 무료 오픈소스 앱입니다.
+LocalKeys는 평생 업데이트가 포함된 오픈소스 앱입니다.
 
 - 제품 페이지: https://localkeys.privatestater.com
 
@@ -16,7 +16,7 @@ LocalKeys는 평생 업데이트가 포함된 무료 오픈소스 앱입니다.
 - GUI 및 CLI 인터페이스 제공
 - 기존 개발 워크플로우와 자연스러운 통합
 - macOS 및 Windows 지원
-- 무료 및 평생 업데이트
+- 오픈소스 및 평생 업데이트
 
 ## CLI 사용법
 

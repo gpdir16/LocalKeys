@@ -4,7 +4,7 @@
 
 LocalKeys is an Electron desktop app that encrypts secrets (env vars) locally, lets you manage them in a GUI, and fetch them safely from a CLI with explicit approval prompts.
 
-LocalKeys is free and open source, with lifetime updates included.
+LocalKeys is open source, with lifetime updates included.
 
 - Product page: https://localkeys.privatestater.com
 
@@ -16,7 +16,7 @@ LocalKeys is free and open source, with lifetime updates included.
 - Both GUI and CLI interfaces
 - Seamless integration with existing dev workflows
 - Mac and Windows support
-- Free with lifetime updates
+- Open source with lifetime updates
 
 ## CLI Usage
 
